@@ -1,0 +1,63 @@
+{
+  "name": "assessment-lexplo",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "db:migrate": "prisma migrate deploy --config prisma.config.ts && prisma migrate deploy --config prisma-tenant/prisma.config.ts",
+    "setup": "npm run db:migrate && npm run seed:restaurants",
+    "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\" \"*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"tests/**/*.ts\" \"*.ts\"",
+    "tenants:migrate": "tsx scripts/migrate-tenants.ts",
+    "seed:restaurants": "tsx scripts/seed-restaurants.ts",
+    "test": "NODE_OPTIONS=--experimental-vm-modules jest --runInBand",
+    "test:watch": "npm test -- --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bratin2912/assessment-lexplo.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/bratin2912/assessment-lexplo/issues"
+  },
+  "homepage": "https://github.com/bratin2912/assessment-lexplo#readme",
+  "dependencies": {
+    "@modelcontextprotocol/express": "^2.0.2",
+    "@modelcontextprotocol/node": "^2.1.2",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@babel/core": "^8.1.5",
+    "@babel/preset-env": "^8.1.5",
+    "@babel/preset-typescript": "^8.1.5",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "babel-jest": "^30.5.2",
+    "jest": "^30.5.2",
+    "prettier": "^3.10.1",
+    "prisma": "^7.10.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "type": "module",
+  "overrides": {
+    "effect": "^3.22.1"
+  }
+}

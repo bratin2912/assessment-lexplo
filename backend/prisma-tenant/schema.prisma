@@ -1,0 +1,37 @@
+generator client {
+  provider        = "prisma-client"
+  output          = "../generated/tenant-prisma"
+  previewFeatures = ["multiSchema"]
+}
+
+datasource db {
+  provider = "postgresql"
+  schemas  = ["tenant_template"]
+}
+
+model RestaurantTable {
+  tableId     String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid @map("table_id")
+  tableNumber Int       @unique @map("table_number")
+  capacity    Int
+  isActive    Boolean   @default(true) @map("is_active")
+  bookings    Booking[]
+
+  @@map("restaurant_tables")
+  @@schema("tenant_template")
+}
+
+model Booking {
+  bookingId String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid @map("booking_id")
+  tableId   String   @db.Uuid @map("table_id")
+  guestName String   @db.VarChar(150) @map("guest_name")
+  partySize Int      @map("party_size")
+  startsAt  DateTime @db.Timestamptz(6) @map("starts_at")
+  endsAt    DateTime @db.Timestamptz(6) @map("ends_at")
+  status    String   @default("confirmed") @db.VarChar(20)
+  createdAt DateTime @default(now()) @db.Timestamptz(6) @map("created_at")
+
+  table RestaurantTable @relation(fields: [tableId], references: [tableId])
+
+  @@map("bookings")
+  @@schema("tenant_template")
+}
